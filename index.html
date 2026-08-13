@@ -2,7 +2,7 @@
 <html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Saura Frames | Customized Photo Frames & Personalized Gifts</title>
     <meta name="description" content="Saura Frames creates customized photo frames, memory collages, personalized gifts, and creative designs for birthdays, weddings, anniversaries, and special moments.">
     <meta name="keywords" content="custom photo frames, personalized photo frames, customized frames, photo collage frames, personalized gifts, wedding photo frames, birthday photo frames">
@@ -17,6 +17,14 @@
     <script>
         tailwind.config = {
             theme: {
+                screens: {
+                    'xs': '375px',
+                    'sm': '640px',
+                    'md': '768px',
+                    'lg': '1024px',
+                    'xl': '1280px',
+                    '2xl': '1536px',
+                },
                 extend: {
                     colors: {
                         brand: {
@@ -49,10 +57,6 @@
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
-        /* Custom Styling & Glassmorphism */
-        .gold-border {
-            border-image: linear-gradient(to bottom right, #A47B58, #E5D6C4, #3B2117) 1;
-        }
         .hero-bg {
             background: radial-gradient(circle at center, rgba(244, 238, 229, 0.8) 0%, rgba(250, 247, 241, 1) 100%);
         }
@@ -61,27 +65,25 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
+        /* Adaptive Touch Target Utilities */
+        button, a, input, select, textarea {
+            touch-action: manipulation;
+        }
     </style>
 </head>
-<body class="bg-brand-offwhite text-brand-dark font-sans antialiased selection:bg-brand-gold selection:text-white">
+<body class="bg-brand-offwhite text-brand-dark font-sans antialiased selection:bg-brand-gold selection:text-white overflow-x-hidden">
 
     <!-- ================= 1. HEADER / NAVIGATION ================= -->
-    <header class="sticky top-0 z-50 bg-brand-offwhite/90 backdrop-blur-md border-b border-brand-beige/50 transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <!-- Brand Logo Frame SVG -->
+    <header class="sticky top-0 z-50 bg-brand-offwhite/95 backdrop-blur-md border-b border-brand-beige/50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 xs:px-6 lg:px-8 h-20 flex items-center justify-between">
+            
+            <!-- Local Logo Image with Fallback -->
             <a href="#" class="flex items-center gap-3 group">
-                <div class="relative w-10 h-10 border-2 border-brand-gold flex items-center justify-center p-1 transition-transform group-hover:scale-105">
-                    <span class="font-serif text-xl font-bold text-brand-dbrown">S</span>
-                    <div class="absolute -bottom-1 -right-1 w-2 h-2 bg-brand-gold"></div>
-                </div>
-                <div class="flex flex-col">
-                    <span class="font-serif text-lg tracking-[0.25em] font-bold text-brand-dbrown uppercase leading-tight">SAURA</span>
-                    <span class="text-[9px] tracking-[0.3em] text-brand-gold uppercase font-medium">FRAMES</span>
-                </div>
+                <img src="saura_frames_logo.png" alt="Saura Frames Logo" class="h-12 w-auto object-contain transition-transform group-hover:scale-105" onerror="this.onerror=null; this.src='https://via.placeholder.com/150x50?text=SAURA+FRAMES';">
             </a>
 
-            <!-- Desktop Navigation -->
-            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium uppercase tracking-wider text-brand-dbrown/80">
+            <!-- Adaptive Desktop Navigation -->
+            <nav class="hidden lg:flex items-center space-x-6 xl:space-x-8 text-xs xl:text-sm font-medium uppercase tracking-wider text-brand-dbrown/80">
                 <a href="#about" class="hover:text-brand-gold transition-colors">About</a>
                 <a href="#services" class="hover:text-brand-gold transition-colors">Services</a>
                 <a href="#occasions" class="hover:text-brand-gold transition-colors">Occasions</a>
@@ -90,64 +92,70 @@
                 <a href="#customizer" class="hover:text-brand-gold transition-colors">Preview Frame</a>
             </nav>
 
-            <!-- Header CTA & Instagram -->
-            <div class="hidden lg:flex items-center space-x-4">
-                <a href="https://instagram.com/sauraframes" target="_blank" rel="noopener noreferrer" class="p-2 text-brand-dbrown hover:text-brand-gold transition-colors" title="Instagram @sauraframes">
+            <!-- Header CTA & Instagram Link -->
+            <div class="hidden sm:flex items-center space-x-4">
+                <a href="https://www.instagram.com/saura_frames?igsh=MWx6dmdmajNucDFxdw==" target="_blank" rel="noopener noreferrer" class="p-2 text-brand-dbrown hover:text-brand-gold transition-colors" title="Instagram @saura_frames">
                     <i data-lucide="instagram" class="w-5 h-5"></i>
                 </a>
-                <a href="#inquiry" class="bg-brand-dbrown hover:bg-brand-wbrown text-brand-cream px-5 py-2.5 rounded-none text-xs font-semibold uppercase tracking-widest transition-all shadow-md hover:shadow-lg">
+                <a href="#inquiry" class="bg-brand-dbrown hover:bg-brand-wbrown text-brand-cream px-4 xl:px-5 py-2.5 rounded-none text-xs font-semibold uppercase tracking-widest transition-all shadow-md hover:shadow-lg">
                     Create Your Frame
                 </a>
             </div>
 
             <!-- Mobile Hamburger Button -->
-            <button id="mobile-menu-btn" class="md:hidden p-2 text-brand-dbrown focus:outline-none" aria-label="Toggle menu">
+            <button id="mobile-menu-btn" class="lg:hidden p-2 text-brand-dbrown focus:outline-none" aria-label="Toggle menu">
                 <i data-lucide="menu" class="w-6 h-6"></i>
             </button>
         </div>
 
-        <!-- Mobile Menu Overlay -->
-        <div id="mobile-menu" class="hidden md:hidden bg-brand-cream border-b border-brand-beige px-6 py-6 space-y-4 shadow-xl">
-            <a href="#about" class="block text-sm font-medium uppercase tracking-wider text-brand-dbrown hover:text-brand-gold">About</a>
-            <a href="#services" class="block text-sm font-medium uppercase tracking-wider text-brand-dbrown hover:text-brand-gold">Services</a>
-            <a href="#occasions" class="block text-sm font-medium uppercase tracking-wider text-brand-dbrown hover:text-brand-gold">Occasions</a>
-            <a href="#gallery" class="block text-sm font-medium uppercase tracking-wider text-brand-dbrown hover:text-brand-gold">Gallery</a>
-            <a href="#how-it-works" class="block text-sm font-medium uppercase tracking-wider text-brand-dbrown hover:text-brand-gold">How It Works</a>
-            <a href="#customizer" class="block text-sm font-medium uppercase tracking-wider text-brand-dbrown hover:text-brand-gold">Preview Frame</a>
-            <div class="pt-4 border-t border-brand-beige flex flex-col gap-3">
+        <!-- Adaptive Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-brand-cream border-b border-brand-beige px-6 py-6 space-y-4 shadow-xl transition-all">
+            <a href="#about" class="block text-sm font-medium uppercase tracking-wider text-brand-dbrown hover:text-brand-gold py-1">About</a>
+            <a href="#services" class="block text-sm font-medium uppercase tracking-wider text-brand-dbrown hover:text-brand-gold py-1">Services</a>
+            <a href="#occasions" class="block text-sm font-medium uppercase tracking-wider text-brand-dbrown hover:text-brand-gold py-1">Occasions</a>
+            <a href="#gallery" class="block text-sm font-medium uppercase tracking-wider text-brand-dbrown hover:text-brand-gold py-1">Gallery</a>
+            <a href="#how-it-works" class="block text-sm font-medium uppercase tracking-wider text-brand-dbrown hover:text-brand-gold py-1">How It Works</a>
+            <a href="#customizer" class="block text-sm font-medium uppercase tracking-wider text-brand-dbrown hover:text-brand-gold py-1">Preview Frame</a>
+            
+            <div class="pt-4 border-t border-brand-beige/80 flex flex-col gap-3">
                 <a href="#inquiry" class="w-full text-center bg-brand-dbrown text-brand-cream px-5 py-3 text-xs font-semibold uppercase tracking-widest">
                     Create Your Frame
                 </a>
-                <a href="https://instagram.com/sauraframes" target="_blank" class="flex items-center justify-center gap-2 text-xs font-medium text-brand-wbrown py-2">
-                    <i data-lucide="instagram" class="w-4 h-4"></i> DM @sauraframes
-                </a>
+                <div class="flex items-center justify-around pt-2">
+                    <a href="https://www.instagram.com/saura_frames?igsh=MWx6dmdmajNucDFxdw==" target="_blank" class="flex items-center gap-2 text-xs font-medium text-brand-wbrown">
+                        <i data-lucide="instagram" class="w-4 h-4"></i> @saura_frames
+                    </a>
+                    <a href="mailto:sauraframe@gmail.com" class="flex items-center gap-2 text-xs font-medium text-brand-wbrown">
+                        <i data-lucide="mail" class="w-4 h-4"></i> Mail Us
+                    </a>
+                </div>
             </div>
         </div>
     </header>
 
     <!-- ================= 2. HERO SECTION ================= -->
-    <section class="hero-bg min-h-[calc(100vh-80px)] flex items-center relative overflow-hidden py-16 lg:py-24">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+    <section class="hero-bg min-h-[calc(100vh-80px)] flex items-center relative overflow-hidden py-12 md:py-16 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 xs:px-6 lg:px-8 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                 
-                <!-- Hero Left Content -->
+                <!-- Hero Content -->
                 <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
                     <div class="inline-flex items-center gap-2 px-3 py-1 bg-brand-beige/50 border border-brand-gold/30 rounded-full">
                         <i data-lucide="sparkles" class="w-3.5 h-3.5 text-brand-gold"></i>
-                        <span class="text-[11px] uppercase tracking-widest font-semibold text-brand-wbrown">PERSONALIZED • CREATIVE • MADE TO ORDER</span>
+                        <span class="text-[10px] sm:text-[11px] uppercase tracking-widest font-semibold text-brand-wbrown">PERSONALIZED • CREATIVE • MADE TO ORDER</span>
                     </div>
 
-                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-brand-dbrown leading-[1.15]">
+                    <h1 class="font-serif text-3xl xs:text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-brand-dbrown leading-[1.15]">
                         Crafting Memories. <br>
                         <span class="italic font-serif gold-gradient-text font-semibold">Framing Emotions.</span>
                     </h1>
 
-                    <p class="text-base sm:text-lg text-brand-wbrown/90 max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
+                    <p class="text-sm sm:text-base lg:text-lg text-brand-wbrown/90 max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
                         Turn your favorite moments into beautiful, personalized frames made especially for you. You bring the memory — we create the masterpiece. <span class="text-brand-gold">♡</span>
                     </p>
 
-                    <div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-                        <a href="#inquiry" class="w-full sm:w-auto bg-brand-dbrown hover:bg-brand-wbrown text-brand-cream px-8 py-4 text-xs font-semibold uppercase tracking-widest transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5 text-center">
+                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4">
+                        <a href="#inquiry" class="w-full sm:w-auto bg-brand-dbrown hover:bg-brand-wbrown text-brand-cream px-8 py-4 text-xs font-semibold uppercase tracking-widest transition-all shadow-lg hover:shadow-xl text-center">
                             Create Your Frame
                         </a>
                         <a href="#gallery" class="w-full sm:w-auto border border-brand-dbrown/30 hover:border-brand-dbrown text-brand-dbrown px-8 py-4 text-xs font-semibold uppercase tracking-widest transition-all text-center">
@@ -155,44 +163,40 @@
                         </a>
                     </div>
 
-                    <!-- Micro Trust Badge -->
-                    <div class="pt-8 border-t border-brand-beige/80 grid grid-cols-3 gap-4 text-center lg:text-left">
+                    <!-- Trust Stats -->
+                    <div class="pt-6 border-t border-brand-beige/80 grid grid-cols-3 gap-2 sm:gap-4 text-center lg:text-left">
                         <div>
-                            <p class="font-serif text-xl font-bold text-brand-dbrown">100%</p>
-                            <p class="text-xs text-brand-wbrown">Tailored Design</p>
+                            <p class="font-serif text-lg sm:text-xl font-bold text-brand-dbrown">100%</p>
+                            <p class="text-[11px] sm:text-xs text-brand-wbrown">Tailored Design</p>
                         </div>
                         <div>
-                            <p class="font-serif text-xl font-bold text-brand-dbrown">Premium</p>
-                            <p class="text-xs text-brand-wbrown">Quality Finish</p>
+                            <p class="font-serif text-lg sm:text-xl font-bold text-brand-dbrown">Premium</p>
+                            <p class="text-[11px] sm:text-xs text-brand-wbrown">Quality Finish</p>
                         </div>
                         <div>
-                            <p class="font-serif text-xl font-bold text-brand-dbrown">All In 1</p>
-                            <p class="text-xs text-brand-wbrown">Edit • Print • Frame</p>
+                            <p class="font-serif text-lg sm:text-xl font-bold text-brand-dbrown">All In 1</p>
+                            <p class="text-[11px] sm:text-xs text-brand-wbrown">Edit • Print • Frame</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Hero Right Frame Showcase -->
-                <div class="lg:col-span-5 relative flex justify-center">
-                    <!-- Frame Container with Shadow & Border -->
-                    <div class="relative bg-white p-4 shadow-2xl border-[12px] border-brand-dbrown max-w-md w-full rounded-sm transform lg:rotate-1 hover:rotate-0 transition-transform duration-500">
-                        <!-- Canvas Inner Frame -->
-                        <div class="relative border-2 border-brand-beige/60 p-6 bg-brand-cream/30 text-center space-y-4">
-                            <span class="text-xs font-mono uppercase tracking-widest text-brand-gold">Sample Layout</span>
+                <!-- Adaptive Showcase Frame -->
+                <div class="lg:col-span-5 relative flex justify-center mt-6 lg:mt-0">
+                    <div class="relative bg-white p-3 sm:p-4 shadow-2xl border-[8px] sm:border-[12px] border-brand-dbrown max-w-xs sm:max-w-sm md:max-w-md w-full rounded-sm transform lg:rotate-1 hover:rotate-0 transition-transform duration-500">
+                        <div class="relative border border-brand-beige/60 p-4 sm:p-6 bg-brand-cream/30 text-center space-y-3 sm:space-y-4">
+                            <span class="text-[10px] font-mono uppercase tracking-widest text-brand-gold">Sample Layout</span>
                             <div class="aspect-[4/5] bg-stone-200 overflow-hidden relative group">
                                 <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=800" alt="Couple sample frame" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex flex-col justify-end p-4 text-white text-left">
-                                    <p class="font-script text-2xl text-brand-beige">Together is my favorite place to be</p>
-                                    <p class="text-[10px] tracking-widest uppercase text-white/80">Rohit & Anjali • 12.05.2024</p>
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex flex-col justify-end p-3 sm:p-4 text-white text-left">
+                                    <p class="font-script text-xl sm:text-2xl text-brand-beige">Together is my favorite place to be</p>
+                                    <p class="text-[9px] sm:text-[10px] tracking-widest uppercase text-white/80">Rohit & Anjali • 12.05.2024</p>
                                 </div>
                             </div>
-                            <div class="text-center pt-2">
-                                <p class="font-serif text-sm font-semibold tracking-wide text-brand-dbrown uppercase">SAURA FRAMES</p>
-                                <p class="text-[10px] text-brand-gold italic">Where Memories Become Art</p>
+                            <div class="text-center pt-1">
+                                <p class="font-serif text-xs sm:text-sm font-semibold tracking-wide text-brand-dbrown uppercase">SAURA FRAMES</p>
+                                <p class="text-[9px] sm:text-[10px] text-brand-gold italic">Where Memories Become Art</p>
                             </div>
                         </div>
-                        <!-- Hanging Wall String Visual Accent -->
-                        <div class="absolute -top-12 left-1/2 -translate-x-1/2 w-24 h-12 border-t-2 border-l-2 border-r-2 border-brand-gold/60 rounded-t-full -z-10"></div>
                     </div>
                 </div>
 
@@ -201,93 +205,93 @@
     </section>
 
     <!-- ================= 3. ABOUT SECTION ================= -->
-    <section id="about" class="py-20 bg-white border-y border-brand-beige/40">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
+    <section id="about" class="py-16 md:py-20 bg-white border-y border-brand-beige/40">
+        <div class="max-w-4xl mx-auto px-4 xs:px-6 lg:px-8 text-center space-y-6">
             <div class="inline-block border-b-2 border-brand-gold pb-1">
                 <span class="text-xs uppercase tracking-[0.25em] font-semibold text-brand-gold">Our Story</span>
             </div>
             
-            <h2 class="font-serif text-3xl sm:text-4xl text-brand-dbrown">More Than Just a Frame</h2>
+            <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl text-brand-dbrown">More Than Just a Frame</h2>
 
-            <p class="text-base sm:text-lg text-brand-wbrown leading-relaxed max-w-3xl mx-auto font-light">
+            <p class="text-sm sm:text-base md:text-lg text-brand-wbrown leading-relaxed font-light">
                 At <strong class="font-semibold text-brand-dbrown">Saura Frames</strong>, we turn your special memories into beautifully designed keepsakes. From personalized photo frames and creative collages to customized quotes, names, dates, and themes—every frame is created specifically for you. Whether it's a birthday, wedding, anniversary, family moment, or a thoughtful gift, we bring your idea to life with creativity and attention to detail.
             </p>
 
-            <blockquote class="font-serif italic text-xl text-brand-gold max-w-xl mx-auto pt-4">
+            <blockquote class="font-serif italic text-lg sm:text-xl text-brand-gold max-w-xl mx-auto pt-2">
                 "Your memories are special. Your frame should be too."
             </blockquote>
         </div>
     </section>
 
     <!-- ================= 4. WHAT WE DO / SERVICES ================= -->
-    <section id="services" class="py-20 bg-brand-cream/40">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+    <section id="services" class="py-16 md:py-20 bg-brand-cream/40">
+        <div class="max-w-7xl mx-auto px-4 xs:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16 space-y-2">
                 <span class="text-xs font-semibold uppercase tracking-[0.25em] text-brand-gold">Comprehensive Services</span>
-                <h2 class="font-serif text-3xl sm:text-4xl text-brand-dbrown">Everything Under One Roof</h2>
-                <p class="text-sm text-brand-wbrown">Design → Edit → Print → Frame — Complete service from vision to wall.</p>
+                <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl text-brand-dbrown">Everything Under One Roof</h2>
+                <p class="text-xs sm:text-sm text-brand-wbrown">Design → Edit → Print → Frame — Complete service from vision to wall.</p>
             </div>
 
-            <!-- Service Feature Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Adaptive Grid Strategy -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
                 
-                <div class="bg-white p-8 border border-brand-beige/60 hover:border-brand-gold transition-all duration-300 shadow-sm hover:shadow-md space-y-4 group">
-                    <div class="w-12 h-12 bg-brand-cream rounded-full flex items-center justify-center text-brand-gold group-hover:bg-brand-dbrown group-hover:text-brand-cream transition-colors">
-                        <i data-lucide="frame" class="w-6 h-6"></i>
+                <div class="bg-white p-6 sm:p-8 border border-brand-beige/60 hover:border-brand-gold transition-all duration-300 shadow-sm hover:shadow-md space-y-3 group">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 bg-brand-cream rounded-full flex items-center justify-center text-brand-gold group-hover:bg-brand-dbrown group-hover:text-brand-cream transition-colors">
+                        <i data-lucide="frame" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                     </div>
-                    <h3 class="font-serif text-xl text-brand-dbrown font-semibold">Customized Frames</h3>
-                    <p class="text-sm text-brand-wbrown/80 leading-relaxed">
+                    <h3 class="font-serif text-lg sm:text-xl text-brand-dbrown font-semibold">Customized Frames</h3>
+                    <p class="text-xs sm:text-sm text-brand-wbrown/80 leading-relaxed">
                         Designed exactly to your preference. Choose colors, layouts, backgrounds, texts, and custom themes to match your interior.
                     </p>
                 </div>
 
-                <div class="bg-white p-8 border border-brand-beige/60 hover:border-brand-gold transition-all duration-300 shadow-sm hover:shadow-md space-y-4 group">
-                    <div class="w-12 h-12 bg-brand-cream rounded-full flex items-center justify-center text-brand-gold group-hover:bg-brand-dbrown group-hover:text-brand-cream transition-colors">
-                        <i data-lucide="wand-2" class="w-6 h-6"></i>
+                <div class="bg-white p-6 sm:p-8 border border-brand-beige/60 hover:border-brand-gold transition-all duration-300 shadow-sm hover:shadow-md space-y-3 group">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 bg-brand-cream rounded-full flex items-center justify-center text-brand-gold group-hover:bg-brand-dbrown group-hover:text-brand-cream transition-colors">
+                        <i data-lucide="wand-2" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                     </div>
-                    <h3 class="font-serif text-xl text-brand-dbrown font-semibold">Photoshop & Restoration</h3>
-                    <p class="text-sm text-brand-wbrown/80 leading-relaxed">
+                    <h3 class="font-serif text-lg sm:text-xl text-brand-dbrown font-semibold">Photoshop & Restoration</h3>
+                    <p class="text-xs sm:text-sm text-brand-wbrown/80 leading-relaxed">
                         Professional photo editing, retouching, background changes, object removal, and high-resolution restoration.
                     </p>
                 </div>
 
-                <div class="bg-white p-8 border border-brand-beige/60 hover:border-brand-gold transition-all duration-300 shadow-sm hover:shadow-md space-y-4 group">
-                    <div class="w-12 h-12 bg-brand-cream rounded-full flex items-center justify-center text-brand-gold group-hover:bg-brand-dbrown group-hover:text-brand-cream transition-colors">
-                        <i data-lucide="layout-grid" class="w-6 h-6"></i>
+                <div class="bg-white p-6 sm:p-8 border border-brand-beige/60 hover:border-brand-gold transition-all duration-300 shadow-sm hover:shadow-md space-y-3 group">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 bg-brand-cream rounded-full flex items-center justify-center text-brand-gold group-hover:bg-brand-dbrown group-hover:text-brand-cream transition-colors">
+                        <i data-lucide="layout-grid" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                     </div>
-                    <h3 class="font-serif text-xl text-brand-dbrown font-semibold">Memory Collages</h3>
-                    <p class="text-sm text-brand-wbrown/80 leading-relaxed">
+                    <h3 class="font-serif text-lg sm:text-xl text-brand-dbrown font-semibold">Memory Collages</h3>
+                    <p class="text-xs sm:text-sm text-brand-wbrown/80 leading-relaxed">
                         Combine multiple memories into aesthetic storytelling collages for weddings, birthdays, anniversaries, and family milestones.
                     </p>
                 </div>
 
-                <div class="bg-white p-8 border border-brand-beige/60 hover:border-brand-gold transition-all duration-300 shadow-sm hover:shadow-md space-y-4 group">
-                    <div class="w-12 h-12 bg-brand-cream rounded-full flex items-center justify-center text-brand-gold group-hover:bg-brand-dbrown group-hover:text-brand-cream transition-colors">
-                        <i data-lucide="compass" class="w-6 h-6"></i>
+                <div class="bg-white p-6 sm:p-8 border border-brand-beige/60 hover:border-brand-gold transition-all duration-300 shadow-sm hover:shadow-md space-y-3 group">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 bg-brand-cream rounded-full flex items-center justify-center text-brand-gold group-hover:bg-brand-dbrown group-hover:text-brand-cream transition-colors">
+                        <i data-lucide="compass" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                     </div>
-                    <h3 class="font-serif text-xl text-brand-dbrown font-semibold">Pinterest-Inspired Designs</h3>
-                    <p class="text-sm text-brand-wbrown/80 leading-relaxed">
+                    <h3 class="font-serif text-lg sm:text-xl text-brand-dbrown font-semibold">Pinterest-Inspired Designs</h3>
+                    <p class="text-xs sm:text-sm text-brand-wbrown/80 leading-relaxed">
                         Bring trending and modern aesthetic frame styles to life. Send us any reference image and we'll craft it for you.
                     </p>
                 </div>
 
-                <div class="bg-white p-8 border border-brand-beige/60 hover:border-brand-gold transition-all duration-300 shadow-sm hover:shadow-md space-y-4 group">
-                    <div class="w-12 h-12 bg-brand-cream rounded-full flex items-center justify-center text-brand-gold group-hover:bg-brand-dbrown group-hover:text-brand-cream transition-colors">
-                        <i data-lucide="quote" class="w-6 h-6"></i>
+                <div class="bg-white p-6 sm:p-8 border border-brand-beige/60 hover:border-brand-gold transition-all duration-300 shadow-sm hover:shadow-md space-y-3 group">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 bg-brand-cream rounded-full flex items-center justify-center text-brand-gold group-hover:bg-brand-dbrown group-hover:text-brand-cream transition-colors">
+                        <i data-lucide="quote" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                     </div>
-                    <h3 class="font-serif text-xl text-brand-dbrown font-semibold">Personalized Text & Quotes</h3>
-                    <p class="text-sm text-brand-wbrown/80 leading-relaxed">
+                    <h3 class="font-serif text-lg sm:text-xl text-brand-dbrown font-semibold">Personalized Text & Quotes</h3>
+                    <p class="text-xs sm:text-sm text-brand-wbrown/80 leading-relaxed">
                         Incorporate names, special dates, meaningful quotes, song lyrics, or heartfelt personal messages into your frame artwork.
                     </p>
                 </div>
 
-                <div class="bg-white p-8 border border-brand-beige/60 hover:border-brand-gold transition-all duration-300 shadow-sm hover:shadow-md space-y-4 group">
-                    <div class="w-12 h-12 bg-brand-cream rounded-full flex items-center justify-center text-brand-gold group-hover:bg-brand-dbrown group-hover:text-brand-cream transition-colors">
-                        <i data-lucide="gift" class="w-6 h-6"></i>
+                <div class="bg-white p-6 sm:p-8 border border-brand-beige/60 hover:border-brand-gold transition-all duration-300 shadow-sm hover:shadow-md space-y-3 group">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 bg-brand-cream rounded-full flex items-center justify-center text-brand-gold group-hover:bg-brand-dbrown group-hover:text-brand-cream transition-colors">
+                        <i data-lucide="gift" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                     </div>
-                    <h3 class="font-serif text-xl text-brand-dbrown font-semibold">Flexible Sizes & Gifting</h3>
-                    <p class="text-sm text-brand-wbrown/80 leading-relaxed">
-                        From elegant small table frames to statement wall pieces, crafted thoughtfully to make the perfect personalized gift.
+                    <h3 class="font-serif text-lg sm:text-xl text-brand-dbrown font-semibold">Flexible Sizes & Gifting</h3>
+                    <p class="text-xs sm:text-sm text-brand-wbrown/80 leading-relaxed">
+                        From 1/2 Inch, 1 Inch, to 2 Inches frame depths and custom frame dimensions, tailored perfectly for gifting.
                     </p>
                 </div>
 
@@ -296,51 +300,51 @@
     </section>
 
     <!-- ================= 5. OCCASIONS SECTION ================= -->
-    <section id="occasions" class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-xl mx-auto mb-16 space-y-2">
+    <section id="occasions" class="py-16 md:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 xs:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-12 sm:mb-16 space-y-2">
                 <span class="text-xs font-semibold uppercase tracking-[0.25em] text-brand-gold">Frames for Every Moment</span>
-                <h2 class="font-serif text-3xl sm:text-4xl text-brand-dbrown">Shop by Occasion</h2>
+                <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl text-brand-dbrown">Shop by Occasion</h2>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
                 <!-- Love & Couples -->
-                <div class="relative group overflow-hidden bg-brand-dbrown h-80">
+                <div class="relative group overflow-hidden bg-brand-dbrown h-64 sm:h-80">
                     <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&q=80&w=600" alt="Love & Couples" class="w-full h-full object-cover opacity-80 group-hover:scale-105 group-hover:opacity-60 transition-all duration-500">
-                    <div class="absolute inset-0 p-6 flex flex-col justify-end text-white bg-gradient-to-t from-brand-dbrown/90 via-transparent">
-                        <span class="text-xs uppercase tracking-widest text-brand-beige font-semibold">Memories</span>
-                        <h3 class="font-serif text-2xl">Love & Couples</h3>
-                        <p class="text-xs text-white/80 mt-1">Anniversaries, Romantic Collages, Quotes</p>
+                    <div class="absolute inset-0 p-4 sm:p-6 flex flex-col justify-end text-white bg-gradient-to-t from-brand-dbrown/90 via-transparent">
+                        <span class="text-[10px] uppercase tracking-widest text-brand-beige font-semibold">Memories</span>
+                        <h3 class="font-serif text-xl sm:text-2xl">Love & Couples</h3>
+                        <p class="text-[11px] text-white/80 mt-1">Anniversaries, Collages, Quotes</p>
                     </div>
                 </div>
 
                 <!-- Weddings -->
-                <div class="relative group overflow-hidden bg-brand-dbrown h-80">
+                <div class="relative group overflow-hidden bg-brand-dbrown h-64 sm:h-80">
                     <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&q=80&w=600" alt="Weddings" class="w-full h-full object-cover opacity-80 group-hover:scale-105 group-hover:opacity-60 transition-all duration-500">
-                    <div class="absolute inset-0 p-6 flex flex-col justify-end text-white bg-gradient-to-t from-brand-dbrown/90 via-transparent">
-                        <span class="text-xs uppercase tracking-widest text-brand-beige font-semibold">Celebrations</span>
-                        <h3 class="font-serif text-2xl">Weddings</h3>
-                        <p class="text-xs text-white/80 mt-1">Wedding Collages, Welcome Signs, Memory Stories</p>
+                    <div class="absolute inset-0 p-4 sm:p-6 flex flex-col justify-end text-white bg-gradient-to-t from-brand-dbrown/90 via-transparent">
+                        <span class="text-[10px] uppercase tracking-widest text-brand-beige font-semibold">Celebrations</span>
+                        <h3 class="font-serif text-xl sm:text-2xl">Weddings</h3>
+                        <p class="text-[11px] text-white/80 mt-1">Wedding Stories, Welcome Signs</p>
                     </div>
                 </div>
 
                 <!-- Birthdays -->
-                <div class="relative group overflow-hidden bg-brand-dbrown h-80">
+                <div class="relative group overflow-hidden bg-brand-dbrown h-64 sm:h-80">
                     <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&q=80&w=600" alt="Birthdays" class="w-full h-full object-cover opacity-80 group-hover:scale-105 group-hover:opacity-60 transition-all duration-500">
-                    <div class="absolute inset-0 p-6 flex flex-col justify-end text-white bg-gradient-to-t from-brand-dbrown/90 via-transparent">
-                        <span class="text-xs uppercase tracking-widest text-brand-beige font-semibold">Milestones</span>
-                        <h3 class="font-serif text-2xl">Birthdays</h3>
-                        <p class="text-xs text-white/80 mt-1">Name Frames, Age Collages, Birthday Gifts</p>
+                    <div class="absolute inset-0 p-4 sm:p-6 flex flex-col justify-end text-white bg-gradient-to-t from-brand-dbrown/90 via-transparent">
+                        <span class="text-[10px] uppercase tracking-widest text-brand-beige font-semibold">Milestones</span>
+                        <h3 class="font-serif text-xl sm:text-2xl">Birthdays</h3>
+                        <p class="text-[11px] text-white/80 mt-1">Name Frames, Birthday Gifts</p>
                     </div>
                 </div>
 
                 <!-- Family & Gifts -->
-                <div class="relative group overflow-hidden bg-brand-dbrown h-80">
+                <div class="relative group overflow-hidden bg-brand-dbrown h-64 sm:h-80">
                     <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&q=80&w=600" alt="Family & Gifts" class="w-full h-full object-cover opacity-80 group-hover:scale-105 group-hover:opacity-60 transition-all duration-500">
-                    <div class="absolute inset-0 p-6 flex flex-col justify-end text-white bg-gradient-to-t from-brand-dbrown/90 via-transparent">
-                        <span class="text-xs uppercase tracking-widest text-brand-beige font-semibold">Keepsakes</span>
-                        <h3 class="font-serif text-2xl">Family & Gifts</h3>
-                        <p class="text-xs text-white/80 mt-1">Parents' Gifts, Family Collages, Custom Messages</p>
+                    <div class="absolute inset-0 p-4 sm:p-6 flex flex-col justify-end text-white bg-gradient-to-t from-brand-dbrown/90 via-transparent">
+                        <span class="text-[10px] uppercase tracking-widest text-brand-beige font-semibold">Keepsakes</span>
+                        <h3 class="font-serif text-xl sm:text-2xl">Family & Gifts</h3>
+                        <p class="text-[11px] text-white/80 mt-1">Parents' Gifts, Custom Messages</p>
                     </div>
                 </div>
             </div>
@@ -348,37 +352,37 @@
     </section>
 
     <!-- ================= 6. INTERACTIVE FRAME PREVIEWER (CUSTOMIZER) ================= -->
-    <section id="customizer" class="py-20 bg-brand-cream/60 border-y border-brand-beige">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-xl mx-auto mb-12 space-y-2">
+    <section id="customizer" class="py-16 md:py-20 bg-brand-cream/60 border-y border-brand-beige">
+        <div class="max-w-7xl mx-auto px-4 xs:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-10 space-y-2">
                 <span class="text-xs font-semibold uppercase tracking-[0.25em] text-brand-gold">Interactive Previewer</span>
-                <h2 class="font-serif text-3xl sm:text-4xl text-brand-dbrown">Visualize Your Design</h2>
-                <p class="text-sm text-brand-wbrown">Test custom titles, quotes, and frame border styles in real-time before ordering.</p>
+                <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl text-brand-dbrown">Visualize Your Design</h2>
+                <p class="text-xs sm:text-sm text-brand-wbrown">Test custom titles, quotes, and border styles in real-time before ordering.</p>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white p-6 sm:p-10 shadow-lg border border-brand-beige/80">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white p-4 sm:p-8 lg:p-10 shadow-lg border border-brand-beige/80">
                 <!-- Controls Column -->
-                <div class="lg:col-span-5 space-y-5">
-                    <h3 class="font-serif text-xl text-brand-dbrown font-semibold border-b border-brand-beige pb-3">Customize Preview</h3>
+                <div class="lg:col-span-5 space-y-4">
+                    <h3 class="font-serif text-lg sm:text-xl text-brand-dbrown font-semibold border-b border-brand-beige pb-2">Customize Preview</h3>
                     
                     <div>
-                        <label class="block text-xs uppercase font-semibold text-brand-wbrown mb-2">Names / Title</label>
-                        <input type="text" id="prev-title" value="Rohit & Anjali" class="w-full p-3 border border-brand-beige text-sm focus:outline-none focus:border-brand-gold">
+                        <label class="block text-[11px] uppercase font-semibold text-brand-wbrown mb-1">Names / Title</label>
+                        <input type="text" id="prev-title" value="Rohit & Anjali" class="w-full p-2.5 sm:p-3 border border-brand-beige text-xs sm:text-sm focus:outline-none focus:border-brand-gold">
                     </div>
 
                     <div>
-                        <label class="block text-xs uppercase font-semibold text-brand-wbrown mb-2">Quote / Subtext</label>
-                        <input type="text" id="prev-quote" value="Together is my favorite place to be" class="w-full p-3 border border-brand-beige text-sm focus:outline-none focus:border-brand-gold">
+                        <label class="block text-[11px] uppercase font-semibold text-brand-wbrown mb-1">Quote / Subtext</label>
+                        <input type="text" id="prev-quote" value="Together is my favorite place to be" class="w-full p-2.5 sm:p-3 border border-brand-beige text-xs sm:text-sm focus:outline-none focus:border-brand-gold">
                     </div>
 
                     <div>
-                        <label class="block text-xs uppercase font-semibold text-brand-wbrown mb-2">Date / Special Tag</label>
-                        <input type="text" id="prev-date" value="12.05.2024" class="w-full p-3 border border-brand-beige text-sm focus:outline-none focus:border-brand-gold">
+                        <label class="block text-[11px] uppercase font-semibold text-brand-wbrown mb-1">Date / Special Tag</label>
+                        <input type="text" id="prev-date" value="12.05.2024" class="w-full p-2.5 sm:p-3 border border-brand-beige text-xs sm:text-sm focus:outline-none focus:border-brand-gold">
                     </div>
 
                     <div>
-                        <label class="block text-xs uppercase font-semibold text-brand-wbrown mb-2">Frame Style</label>
-                        <select id="prev-border" class="w-full p-3 border border-brand-beige text-sm focus:outline-none focus:border-brand-gold bg-white">
+                        <label class="block text-[11px] uppercase font-semibold text-brand-wbrown mb-1">Frame Style</label>
+                        <select id="prev-border" class="w-full p-2.5 sm:p-3 border border-brand-beige text-xs sm:text-sm focus:outline-none focus:border-brand-gold bg-white">
                             <option value="#3B2117">Classic Dark Mahogany (#3B2117)</option>
                             <option value="#A47B58">Luxury Gold Accent (#A47B58)</option>
                             <option value="#171412">Modern Matte Black (#171412)</option>
@@ -386,113 +390,107 @@
                         </select>
                     </div>
 
-                    <a href="#inquiry" class="block text-center w-full bg-brand-dbrown text-brand-cream py-3 text-xs font-semibold uppercase tracking-widest hover:bg-brand-wbrown transition-colors pt-3">
+                    <a href="#inquiry" class="block text-center w-full bg-brand-dbrown text-brand-cream py-3 text-xs font-semibold uppercase tracking-widest hover:bg-brand-wbrown transition-colors">
                         Use This Concept in Order
                     </a>
                 </div>
 
-                <!-- Live Render Canvas Column -->
-                <div class="lg:col-span-7 flex justify-center items-center p-4 bg-brand-offwhite rounded border border-dashed border-brand-beige">
-                    <canvas id="frameCanvas" width="450" height="550" class="max-w-full h-auto shadow-2xl transition-all duration-300"></canvas>
+                <!-- Adaptive Canvas Wrapper -->
+                <div class="lg:col-span-7 flex justify-center items-center p-2 sm:p-4 bg-brand-offwhite rounded border border-dashed border-brand-beige overflow-hidden">
+                    <canvas id="frameCanvas" width="400" height="500" class="w-full max-w-[360px] sm:max-w-[420px] h-auto shadow-xl transition-all duration-300"></canvas>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- ================= 7. GALLERY WITH FILTERS ================= -->
-    <section id="gallery" class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-xl mx-auto mb-10 space-y-2">
+    <section id="gallery" class="py-16 md:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 xs:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-8 sm:mb-10 space-y-2">
                 <span class="text-xs font-semibold uppercase tracking-[0.25em] text-brand-gold">Portfolio</span>
-                <h2 class="font-serif text-3xl sm:text-4xl text-brand-dbrown">Our Creations</h2>
-                <p class="text-sm text-brand-wbrown">Every memory deserves a beautiful frame.</p>
+                <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl text-brand-dbrown">Our Creations</h2>
+                <p class="text-xs sm:text-sm text-brand-wbrown">Every memory deserves a beautiful frame.</p>
             </div>
 
             <!-- Filter Buttons -->
-            <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-12">
-                <button class="filter-btn active bg-brand-dbrown text-white px-4 py-2 text-xs uppercase tracking-wider transition-all" data-filter="all">All</button>
-                <button class="filter-btn bg-brand-cream/80 text-brand-dbrown hover:bg-brand-beige px-4 py-2 text-xs uppercase tracking-wider transition-all" data-filter="couples">Couples</button>
-                <button class="filter-btn bg-brand-cream/80 text-brand-dbrown hover:bg-brand-beige px-4 py-2 text-xs uppercase tracking-wider transition-all" data-filter="wedding">Wedding</button>
-                <button class="filter-btn bg-brand-cream/80 text-brand-dbrown hover:bg-brand-beige px-4 py-2 text-xs uppercase tracking-wider transition-all" data-filter="birthday">Birthday</button>
-                <button class="filter-btn bg-brand-cream/80 text-brand-dbrown hover:bg-brand-beige px-4 py-2 text-xs uppercase tracking-wider transition-all" data-filter="family">Family</button>
-                <button class="filter-btn bg-brand-cream/80 text-brand-dbrown hover:bg-brand-beige px-4 py-2 text-xs uppercase tracking-wider transition-all" data-filter="quotes">Quotes</button>
+            <div class="flex flex-wrap justify-center gap-1.5 sm:gap-3 mb-8 sm:mb-12">
+                <button class="filter-btn active bg-brand-dbrown text-white px-3 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs uppercase tracking-wider transition-all" data-filter="all">All</button>
+                <button class="filter-btn bg-brand-cream/80 text-brand-dbrown hover:bg-brand-beige px-3 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs uppercase tracking-wider transition-all" data-filter="couples">Couples</button>
+                <button class="filter-btn bg-brand-cream/80 text-brand-dbrown hover:bg-brand-beige px-3 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs uppercase tracking-wider transition-all" data-filter="wedding">Wedding</button>
+                <button class="filter-btn bg-brand-cream/80 text-brand-dbrown hover:bg-brand-beige px-3 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs uppercase tracking-wider transition-all" data-filter="birthday">Birthday</button>
+                <button class="filter-btn bg-brand-cream/80 text-brand-dbrown hover:bg-brand-beige px-3 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs uppercase tracking-wider transition-all" data-filter="family">Family</button>
+                <button class="filter-btn bg-brand-cream/80 text-brand-dbrown hover:bg-brand-beige px-3 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs uppercase tracking-wider transition-all" data-filter="quotes">Quotes</button>
             </div>
 
             <!-- Gallery Grid -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="gallery-grid">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8" id="gallery-grid">
                 
-                <!-- Item 1 -->
-                <div class="gallery-item couples bg-brand-offwhite p-3 border border-brand-beige shadow-sm hover:shadow-lg transition-all group">
+                <div class="gallery-item couples bg-brand-offwhite p-2.5 sm:p-3 border border-brand-beige shadow-sm hover:shadow-lg transition-all group">
                     <div class="aspect-[4/5] overflow-hidden relative">
                         <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&q=80&w=600" alt="Couple Memory Frame" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute inset-0 bg-brand-dbrown/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-center p-4">
+                        <div class="absolute inset-0 bg-brand-dbrown/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-center p-4">
                             <div>
-                                <p class="font-serif italic text-lg">"Together Is My Favorite Place To Be"</p>
+                                <p class="font-serif italic text-base sm:text-lg">"Together Is My Favorite Place To Be"</p>
                                 <span class="text-[10px] tracking-widest uppercase text-brand-beige mt-2 block">Custom Couple Design</span>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Item 2 -->
-                <div class="gallery-item wedding bg-brand-offwhite p-3 border border-brand-beige shadow-sm hover:shadow-lg transition-all group">
+                <div class="gallery-item wedding bg-brand-offwhite p-2.5 sm:p-3 border border-brand-beige shadow-sm hover:shadow-lg transition-all group">
                     <div class="aspect-[4/5] overflow-hidden relative">
                         <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=600" alt="Wedding Story Frame" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute inset-0 bg-brand-dbrown/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-center p-4">
+                        <div class="absolute inset-0 bg-brand-dbrown/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-center p-4">
                             <div>
-                                <p class="font-serif italic text-lg">"Every Picture Has A Story... Welcome To Ours"</p>
+                                <p class="font-serif italic text-base sm:text-lg">"Every Picture Has A Story... Welcome To Ours"</p>
                                 <span class="text-[10px] tracking-widest uppercase text-brand-beige mt-2 block">Wedding Memory Story</span>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Item 3 -->
-                <div class="gallery-item birthday bg-brand-offwhite p-3 border border-brand-beige shadow-sm hover:shadow-lg transition-all group">
+                <div class="gallery-item birthday bg-brand-offwhite p-2.5 sm:p-3 border border-brand-beige shadow-sm hover:shadow-lg transition-all group">
                     <div class="aspect-[4/5] overflow-hidden relative">
                         <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&q=80&w=600" alt="Birthday Collage Frame" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute inset-0 bg-brand-dbrown/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-center p-4">
+                        <div class="absolute inset-0 bg-brand-dbrown/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-center p-4">
                             <div>
-                                <p class="font-serif italic text-lg">"Happy Birthday Myra!"</p>
+                                <p class="font-serif italic text-base sm:text-lg">"Happy Birthday Myra!"</p>
                                 <span class="text-[10px] tracking-widest uppercase text-brand-beige mt-2 block">Custom Name & Date Collage</span>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Item 4 -->
-                <div class="gallery-item family bg-brand-offwhite p-3 border border-brand-beige shadow-sm hover:shadow-lg transition-all group">
+                <div class="gallery-item family bg-brand-offwhite p-2.5 sm:p-3 border border-brand-beige shadow-sm hover:shadow-lg transition-all group">
                     <div class="aspect-[4/5] overflow-hidden relative">
                         <img src="https://images.unsplash.com/photo-1542037104857-ffbb0b9155fb?auto=format&fit=crop&q=80&w=600" alt="Family Keepsake Frame" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute inset-0 bg-brand-dbrown/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-center p-4">
+                        <div class="absolute inset-0 bg-brand-dbrown/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-center p-4">
                             <div>
-                                <p class="font-serif italic text-lg">"Family — Where Life Begins & Love Never Ends"</p>
+                                <p class="font-serif italic text-base sm:text-lg">"Family — Where Life Begins & Love Never Ends"</p>
                                 <span class="text-[10px] tracking-widest uppercase text-brand-beige mt-2 block">Multi-Photo Family Frame</span>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Item 5 -->
-                <div class="gallery-item quotes bg-brand-offwhite p-3 border border-brand-beige shadow-sm hover:shadow-lg transition-all group">
+                <div class="gallery-item quotes bg-brand-offwhite p-2.5 sm:p-3 border border-brand-beige shadow-sm hover:shadow-lg transition-all group">
                     <div class="aspect-[4/5] overflow-hidden relative">
                         <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&q=80&w=600" alt="Custom Quote Design" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute inset-0 bg-brand-dbrown/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-center p-4">
+                        <div class="absolute inset-0 bg-brand-dbrown/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-center p-4">
                             <div>
-                                <p class="font-serif italic text-lg">"Custom Lyrics & Typographic Art"</p>
+                                <p class="font-serif italic text-base sm:text-lg">"Custom Lyrics & Typographic Art"</p>
                                 <span class="text-[10px] tracking-widest uppercase text-brand-beige mt-2 block">Personalized Text Design</span>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Item 6 -->
-                <div class="gallery-item couples wedding bg-brand-offwhite p-3 border border-brand-beige shadow-sm hover:shadow-lg transition-all group">
+                <div class="gallery-item couples wedding bg-brand-offwhite p-2.5 sm:p-3 border border-brand-beige shadow-sm hover:shadow-lg transition-all group">
                     <div class="aspect-[4/5] overflow-hidden relative">
                         <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&q=80&w=600" alt="Anniversary Frame" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute inset-0 bg-brand-dbrown/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-center p-4">
+                        <div class="absolute inset-0 bg-brand-dbrown/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-center p-4">
                             <div>
-                                <p class="font-serif italic text-lg">"5 Years Of Love & Laughter"</p>
+                                <p class="font-serif italic text-base sm:text-lg">"5 Years Of Love & Laughter"</p>
                                 <span class="text-[10px] tracking-widest uppercase text-brand-beige mt-2 block">Anniversary Memory Frame</span>
                             </div>
                         </div>
@@ -504,18 +502,18 @@
     </section>
 
     <!-- ================= 8. BRING YOUR OWN IDEA CTA ================= -->
-    <section class="py-16 bg-brand-dbrown text-brand-cream relative overflow-hidden">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6 relative z-10">
-            <i data-lucide="image-plus" class="w-12 h-12 text-brand-gold mx-auto stroke-1"></i>
-            <h2 class="font-serif text-3xl sm:text-4xl">Have Something Specific in Mind?</h2>
-            <p class="text-sm sm:text-base text-brand-beige max-w-2xl mx-auto font-light leading-relaxed">
+    <section class="py-12 sm:py-16 bg-brand-dbrown text-brand-cream relative overflow-hidden">
+        <div class="max-w-5xl mx-auto px-4 xs:px-6 lg:px-8 text-center space-y-4 sm:space-y-6 relative z-10">
+            <i data-lucide="image-plus" class="w-10 h-10 sm:w-12 sm:h-12 text-brand-gold mx-auto stroke-1"></i>
+            <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl">Have Something Specific in Mind?</h2>
+            <p class="text-xs sm:text-sm md:text-base text-brand-beige max-w-2xl mx-auto font-light leading-relaxed">
                 Found a design you love on Pinterest or somewhere else? Send us the reference image and we'll create something similar, customized specifically around your photos and preferences.
             </p>
-            <div class="pt-2 flex flex-col sm:flex-row justify-center gap-4">
-                <a href="#inquiry" class="bg-brand-gold hover:bg-brand-goldlight text-white px-8 py-3.5 text-xs font-semibold uppercase tracking-widest transition-all">
+            <div class="pt-2 flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
+                <a href="#inquiry" class="bg-brand-gold hover:bg-brand-goldlight text-white px-6 sm:px-8 py-3.5 text-xs font-semibold uppercase tracking-widest transition-all">
                     Send Your Reference
                 </a>
-                <a href="https://instagram.com/sauraframes" target="_blank" class="border border-brand-beige/40 hover:border-brand-beige text-brand-cream px-8 py-3.5 text-xs font-semibold uppercase tracking-widest transition-all">
+                <a href="https://www.instagram.com/saura_frames?igsh=MWx6dmdmajNucDFxdw==" target="_blank" class="border border-brand-beige/40 hover:border-brand-beige text-brand-cream px-6 sm:px-8 py-3.5 text-xs font-semibold uppercase tracking-widest transition-all">
                     DM Reference Image
                 </a>
             </div>
@@ -523,86 +521,81 @@
     </section>
 
     <!-- ================= 9. HOW IT WORKS ================= -->
-    <section id="how-it-works" class="py-20 bg-brand-cream/30">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-xl mx-auto mb-16 space-y-2">
+    <section id="how-it-works" class="py-16 md:py-20 bg-brand-cream/30">
+        <div class="max-w-7xl mx-auto px-4 xs:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-12 sm:mb-16 space-y-2">
                 <span class="text-xs font-semibold uppercase tracking-[0.25em] text-brand-gold">Simple Process</span>
-                <h2 class="font-serif text-3xl sm:text-4xl text-brand-dbrown">How It Works</h2>
-                <p class="text-xs tracking-widest uppercase text-brand-wbrown font-medium">Design → Edit → Print → Frame → Deliver</p>
+                <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl text-brand-dbrown">How It Works</h2>
+                <p class="text-[10px] sm:text-xs tracking-widest uppercase text-brand-wbrown font-medium">Design → Edit → Print → Frame → Deliver</p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-6">
-                <!-- Step 1 -->
-                <div class="bg-white p-6 border border-brand-beige/60 text-center space-y-3 relative">
-                    <span class="font-serif text-3xl font-bold text-brand-gold/40">01</span>
-                    <h3 class="font-serif font-semibold text-brand-dbrown text-base">Share Your Idea</h3>
-                    <p class="text-xs text-brand-wbrown leading-relaxed">Send photos, details, or a reference image.</p>
+            <!-- Process Adaptive Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 sm:gap-6">
+                <div class="bg-white p-5 border border-brand-beige/60 text-center space-y-2">
+                    <span class="font-serif text-2xl sm:text-3xl font-bold text-brand-gold/50">01</span>
+                    <h3 class="font-serif font-semibold text-brand-dbrown text-base">Share Idea</h3>
+                    <p class="text-xs text-brand-wbrown">Send photos, details, or a reference image.</p>
                 </div>
 
-                <!-- Step 2 -->
-                <div class="bg-white p-6 border border-brand-beige/60 text-center space-y-3 relative">
-                    <span class="font-serif text-3xl font-bold text-brand-gold/40">02</span>
+                <div class="bg-white p-5 border border-brand-beige/60 text-center space-y-2">
+                    <span class="font-serif text-2xl sm:text-3xl font-bold text-brand-gold/50">02</span>
                     <h3 class="font-serif font-semibold text-brand-dbrown text-base">We Design</h3>
-                    <p class="text-xs text-brand-wbrown leading-relaxed">We craft your tailored artwork digitally.</p>
+                    <p class="text-xs text-brand-wbrown">We craft your tailored artwork digitally.</p>
                 </div>
 
-                <!-- Step 3 -->
-                <div class="bg-white p-6 border border-brand-beige/60 text-center space-y-3 relative">
-                    <span class="font-serif text-3xl font-bold text-brand-gold/40">03</span>
+                <div class="bg-white p-5 border border-brand-beige/60 text-center space-y-2">
+                    <span class="font-serif text-2xl sm:text-3xl font-bold text-brand-gold/50">03</span>
                     <h3 class="font-serif font-semibold text-brand-dbrown text-base">You Review</h3>
-                    <p class="text-xs text-brand-wbrown leading-relaxed">Check preview & request changes if needed.</p>
+                    <p class="text-xs text-brand-wbrown">Check preview & request changes if needed.</p>
                 </div>
 
-                <!-- Step 4 -->
-                <div class="bg-white p-6 border border-brand-beige/60 text-center space-y-3 relative">
-                    <span class="font-serif text-3xl font-bold text-brand-gold/40">04</span>
+                <div class="bg-white p-5 border border-brand-beige/60 text-center space-y-2">
+                    <span class="font-serif text-2xl sm:text-3xl font-bold text-brand-gold/50">04</span>
                     <h3 class="font-serif font-semibold text-brand-dbrown text-base">We Print</h3>
-                    <p class="text-xs text-brand-wbrown leading-relaxed">High-definition premium quality print.</p>
+                    <p class="text-xs text-brand-wbrown">High-definition premium quality print.</p>
                 </div>
 
-                <!-- Step 5 -->
-                <div class="bg-white p-6 border border-brand-beige/60 text-center space-y-3 relative">
-                    <span class="font-serif text-3xl font-bold text-brand-gold/40">05</span>
+                <div class="bg-white p-5 border border-brand-beige/60 text-center space-y-2">
+                    <span class="font-serif text-2xl sm:text-3xl font-bold text-brand-gold/50">05</span>
                     <h3 class="font-serif font-semibold text-brand-dbrown text-base">We Frame</h3>
-                    <p class="text-xs text-brand-wbrown leading-relaxed">Precision fitting into your choice frame.</p>
+                    <p class="text-xs text-brand-wbrown">Precision fitting into your frame choice.</p>
                 </div>
 
-                <!-- Step 6 -->
-                <div class="bg-white p-6 border border-brand-beige/60 text-center space-y-3 relative">
-                    <span class="font-serif text-3xl font-bold text-brand-gold/40">06</span>
+                <div class="bg-white p-5 border border-brand-beige/60 text-center space-y-2">
+                    <span class="font-serif text-2xl sm:text-3xl font-bold text-brand-gold/50">06</span>
                     <h3 class="font-serif font-semibold text-brand-dbrown text-base">Delivered</h3>
-                    <p class="text-xs text-brand-wbrown leading-relaxed">Safely packed and ready to gift or hang.</p>
+                    <p class="text-xs text-brand-wbrown">Safely packed and ready to gift or hang.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- ================= 10. CUSTOM FRAME INQUIRY FORM ================= -->
-    <section id="inquiry" class="py-20 bg-white border-t border-brand-beige">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center space-y-3 mb-12">
+    <section id="inquiry" class="py-16 md:py-20 bg-white border-t border-brand-beige">
+        <div class="max-w-4xl mx-auto px-4 xs:px-6 lg:px-8">
+            <div class="text-center space-y-2 mb-10 sm:mb-12">
                 <span class="text-xs font-semibold uppercase tracking-[0.25em] text-brand-gold">Start Your Project</span>
-                <h2 class="font-serif text-3xl sm:text-4xl text-brand-dbrown">Start Your Custom Frame</h2>
-                <p class="text-sm text-brand-wbrown">Fill out your design options below to generate a instant WhatsApp / Direct Inquiry order message.</p>
+                <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl text-brand-dbrown">Start Your Custom Frame</h2>
+                <p class="text-xs sm:text-sm text-brand-wbrown">Fill out your design options below to place a direct request via email/Instagram.</p>
             </div>
 
-            <form id="customFrameForm" class="bg-brand-offwhite p-6 sm:p-10 border border-brand-beige space-y-6 shadow-sm">
+            <form id="customFrameForm" class="bg-brand-offwhite p-4 sm:p-8 lg:p-10 border border-brand-beige space-y-4 sm:space-y-6 shadow-sm">
                 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                     <div>
-                        <label class="block text-xs uppercase font-semibold text-brand-dbrown mb-2">Name *</label>
-                        <input type="text" id="cust-name" required placeholder="Your full name" class="w-full p-3 border border-brand-beige text-sm focus:outline-none focus:border-brand-gold">
+                        <label class="block text-[11px] uppercase font-semibold text-brand-dbrown mb-1">Name *</label>
+                        <input type="text" id="cust-name" required placeholder="Your full name" class="w-full p-2.5 sm:p-3 border border-brand-beige text-xs sm:text-sm focus:outline-none focus:border-brand-gold">
                     </div>
                     <div>
-                        <label class="block text-xs uppercase font-semibold text-brand-dbrown mb-2">Phone / WhatsApp *</label>
-                        <input type="tel" id="cust-phone" required placeholder="Your WhatsApp number" class="w-full p-3 border border-brand-beige text-sm focus:outline-none focus:border-brand-gold">
+                        <label class="block text-[11px] uppercase font-semibold text-brand-dbrown mb-1">Phone / WhatsApp *</label>
+                        <input type="tel" id="cust-phone" required placeholder="Your contact number" class="w-full p-2.5 sm:p-3 border border-brand-beige text-xs sm:text-sm focus:outline-none focus:border-brand-gold">
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
                     <div>
-                        <label class="block text-xs uppercase font-semibold text-brand-dbrown mb-2">Occasion *</label>
-                        <select id="cust-occasion" class="w-full p-3 border border-brand-beige text-sm focus:outline-none focus:border-brand-gold bg-white">
+                        <label class="block text-[11px] uppercase font-semibold text-brand-dbrown mb-1">Occasion *</label>
+                        <select id="cust-occasion" class="w-full p-2.5 sm:p-3 border border-brand-beige text-xs sm:text-sm focus:outline-none focus:border-brand-gold bg-white">
                             <option>Birthday</option>
                             <option>Wedding</option>
                             <option>Anniversary</option>
@@ -615,8 +608,8 @@
                     </div>
 
                     <div>
-                        <label class="block text-xs uppercase font-semibold text-brand-dbrown mb-2">Frame Type *</label>
-                        <select id="cust-type" class="w-full p-3 border border-brand-beige text-sm focus:outline-none focus:border-brand-gold bg-white">
+                        <label class="block text-[11px] uppercase font-semibold text-brand-dbrown mb-1">Frame Type *</label>
+                        <select id="cust-type" class="w-full p-2.5 sm:p-3 border border-brand-beige text-xs sm:text-sm focus:outline-none focus:border-brand-gold bg-white">
                             <option>Single Photo</option>
                             <option>Photo Collage</option>
                             <option>Couple Frame</option>
@@ -628,36 +621,37 @@
                         </select>
                     </div>
 
+                    <!-- UPDATED PREFERRED SIZES -->
                     <div>
-                        <label class="block text-xs uppercase font-semibold text-brand-dbrown mb-2">Preferred Size</label>
-                        <select id="cust-size" class="w-full p-3 border border-brand-beige text-sm focus:outline-none focus:border-brand-gold bg-white">
-                            <option>Small Table Frame</option>
-                            <option>Medium Wall Frame</option>
-                            <option>Large Wall Statement Frame</option>
-                            <option>Custom Dimension</option>
+                        <label class="block text-[11px] uppercase font-semibold text-brand-dbrown mb-1">Preferred Frame Depth / Size *</label>
+                        <select id="cust-size" class="w-full p-2.5 sm:p-3 border border-brand-beige text-xs sm:text-sm focus:outline-none focus:border-brand-gold bg-white">
+                            <option value="1/2 Inch">1/2 Inch</option>
+                            <option value="1 Inch">1 Inch</option>
+                            <option value="2 Inches">2 Inches</option>
+                            <option value="Custom Size">Custom Dimension</option>
                         </select>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                     <div>
-                        <label class="block text-xs uppercase font-semibold text-brand-dbrown mb-2">Names / Custom Text</label>
-                        <input type="text" id="cust-text" placeholder="e.g. Rohit & Anjali" class="w-full p-3 border border-brand-beige text-sm focus:outline-none focus:border-brand-gold">
+                        <label class="block text-[11px] uppercase font-semibold text-brand-dbrown mb-1">Names / Custom Text</label>
+                        <input type="text" id="cust-text" placeholder="e.g. Rohit & Anjali" class="w-full p-2.5 sm:p-3 border border-brand-beige text-xs sm:text-sm focus:outline-none focus:border-brand-gold">
                     </div>
                     <div>
-                        <label class="block text-xs uppercase font-semibold text-brand-dbrown mb-2">Quote or Special Message</label>
-                        <input type="text" id="cust-quote" placeholder="e.g. Together is my favorite place to be" class="w-full p-3 border border-brand-beige text-sm focus:outline-none focus:border-brand-gold">
+                        <label class="block text-[11px] uppercase font-semibold text-brand-dbrown mb-1">Quote or Special Message</label>
+                        <input type="text" id="cust-quote" placeholder="e.g. Together is my favorite place to be" class="w-full p-2.5 sm:p-3 border border-brand-beige text-xs sm:text-sm focus:outline-none focus:border-brand-gold">
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs uppercase font-semibold text-brand-dbrown mb-2">Additional Requirements / Reference Notes</label>
-                    <textarea id="cust-notes" rows="4" placeholder="Describe any background colors, Pinterest reference descriptions, or custom preferences..." class="w-full p-3 border border-brand-beige text-sm focus:outline-none focus:border-brand-gold"></textarea>
+                    <label class="block text-[11px] uppercase font-semibold text-brand-dbrown mb-1">Additional Requirements / Reference Notes</label>
+                    <textarea id="cust-notes" rows="3" placeholder="Describe any background colors, Pinterest reference descriptions, or custom preferences..." class="w-full p-2.5 sm:p-3 border border-brand-beige text-xs sm:text-sm focus:outline-none focus:border-brand-gold"></textarea>
                 </div>
 
                 <div class="text-center pt-2">
-                    <button type="submit" class="w-full sm:w-auto bg-brand-dbrown hover:bg-brand-wbrown text-brand-cream px-10 py-4 text-xs font-semibold uppercase tracking-widest transition-all shadow-md">
-                        Submit Custom Request via Instagram / Message
+                    <button type="submit" class="w-full sm:w-auto bg-brand-dbrown hover:bg-brand-wbrown text-brand-cream px-8 py-3.5 text-xs font-semibold uppercase tracking-widest transition-all shadow-md">
+                        Submit Custom Request
                     </button>
                 </div>
             </form>
@@ -665,25 +659,20 @@
     </section>
 
     <!-- ================= 11. FOOTER ================= -->
-    <footer class="bg-brand-dbrown text-brand-cream py-16 border-t border-brand-gold/20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-10">
+    <footer class="bg-brand-dbrown text-brand-cream py-12 md:py-16 border-t border-brand-gold/20">
+        <div class="max-w-7xl mx-auto px-4 xs:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
             
-            <!-- Brand Info -->
-            <div class="space-y-4 md:col-span-1">
-                <div class="flex items-center gap-3">
-                    <div class="w-8 h-8 border-2 border-brand-gold flex items-center justify-center p-1">
-                        <span class="font-serif text-lg font-bold text-brand-cream">S</span>
-                    </div>
-                    <span class="font-serif text-lg tracking-[0.2em] font-bold text-brand-cream">SAURA FRAMES</span>
-                </div>
+            <!-- Brand Info & Local Logo -->
+            <div class="space-y-3 sm:col-span-2 lg:col-span-1">
+                <img src="saura_frames_logo.png" alt="Saura Frames Logo" class="h-10 w-auto object-contain brightness-200" onerror="this.onerror=null; this.src='https://via.placeholder.com/150x50?text=SAURA+FRAMES';">
                 <p class="text-xs font-serif italic text-brand-beige">Crafting Memories • Framing Emotions</p>
                 <p class="text-xs text-brand-beige/80 leading-relaxed">You bring the memory. We create the masterpiece. ♡</p>
             </div>
 
             <!-- Quick Links -->
-            <div class="space-y-3">
+            <div class="space-y-2">
                 <h4 class="text-xs uppercase font-semibold tracking-widest text-brand-gold">Quick Links</h4>
-                <ul class="space-y-2 text-xs text-brand-beige">
+                <ul class="space-y-1.5 text-xs text-brand-beige">
                     <li><a href="#about" class="hover:text-white transition-colors">About Us</a></li>
                     <li><a href="#services" class="hover:text-white transition-colors">Services</a></li>
                     <li><a href="#gallery" class="hover:text-white transition-colors">Gallery</a></li>
@@ -693,29 +682,33 @@
             </div>
 
             <!-- Services -->
-            <div class="space-y-3">
+            <div class="space-y-2">
                 <h4 class="text-xs uppercase font-semibold tracking-widest text-brand-gold">Services</h4>
-                <ul class="space-y-2 text-xs text-brand-beige">
+                <ul class="space-y-1.5 text-xs text-brand-beige">
                     <li>Customized Frames</li>
                     <li>Photoshop & Restoration</li>
                     <li>Memory Collages</li>
                     <li>Personalized Text & Quotes</li>
-                    <li>Pinterest-Inspired Designs</li>
+                    <li>1/2", 1", 2" Size Options</li>
                 </ul>
             </div>
 
-            <!-- Social / Contact -->
+            <!-- UPDATED Instagram & Gmail Details -->
             <div class="space-y-3">
                 <h4 class="text-xs uppercase font-semibold tracking-widest text-brand-gold">Connect With Us</h4>
-                <p class="text-xs text-brand-beige">DM us for direct orders and inquiries:</p>
-                <a href="https://instagram.com/sauraframes" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-brand-wbrown/50 border border-brand-gold/40 px-4 py-2 text-xs text-brand-cream hover:bg-brand-gold transition-colors">
-                    <i data-lucide="instagram" class="w-4 h-4"></i> @sauraframes
-                </a>
+                <div class="space-y-2 text-xs text-brand-beige">
+                    <a href="mailto:sauraframe@gmail.com" class="flex items-center gap-2 hover:text-brand-gold transition-colors">
+                        <i data-lucide="mail" class="w-4 h-4 text-brand-gold"></i> sauraframe@gmail.com
+                    </a>
+                    <a href="https://www.instagram.com/saura_frames?igsh=MWx6dmdmajNucDFxdw==" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:text-brand-gold transition-colors">
+                        <i data-lucide="instagram" class="w-4 h-4 text-brand-gold"></i> @saura_frames
+                    </a>
+                </div>
             </div>
 
         </div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 mt-12 border-t border-brand-beige/10 text-center text-[11px] text-brand-beige/60">
+        <div class="max-w-7xl mx-auto px-4 xs:px-6 lg:px-8 pt-8 mt-8 border-t border-brand-beige/10 text-center text-[11px] text-brand-beige/60">
             <p>© 2026 Saura Frames. All Rights Reserved. Designed with care for cherished memories.</p>
         </div>
     </footer>
@@ -733,7 +726,14 @@
             mobileMenu.classList.toggle('hidden');
         });
 
-        // Gallery Filter Logic
+        // Close mobile menu when clicking nav links
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Gallery Filtering
         const filterBtns = document.querySelectorAll('.filter-btn');
         const galleryItems = document.querySelectorAll('.gallery-item');
 
@@ -758,7 +758,7 @@
             });
         });
 
-        // Dynamic HTML5 Canvas Frame Previewer Logic
+        // Dynamic Responsive Canvas Logic
         const canvas = document.getElementById('frameCanvas');
         const ctx = canvas.getContext('2d');
 
@@ -767,7 +767,6 @@
         const dateInput = document.getElementById('prev-date');
         const borderInput = document.getElementById('prev-border');
 
-        // Sample background image for canvas render
         const previewImg = new Image();
         previewImg.crossOrigin = "anonymous";
         previewImg.src = "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&q=80&w=800";
@@ -775,69 +774,69 @@
         previewImg.onload = renderFrame;
 
         function renderFrame() {
-            // Clear canvas
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-            // 1. Draw Outer Frame Border
+            // 1. Draw Outer Frame
             const borderColor = borderInput.value;
             ctx.fillStyle = borderColor;
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            // 2. Draw Inner Passepartout Mat (Cream Background)
-            const margin = 20;
+            // 2. Draw Inner Mat (Cream)
+            const margin = 18;
             ctx.fillStyle = "#F4EEE5";
             ctx.fillRect(margin, margin, canvas.width - (margin * 2), canvas.height - (margin * 2));
 
             // 3. Draw Image Container
-            const imgMargin = 45;
+            const imgMargin = 38;
             const imgWidth = canvas.width - (imgMargin * 2);
-            const imgHeight = 320;
+            const imgHeight = 290;
 
             ctx.drawImage(previewImg, imgMargin, imgMargin, imgWidth, imgHeight);
 
-            // Inner subtle border around image
             ctx.strokeStyle = "#A47B58";
             ctx.lineWidth = 1;
             ctx.strokeRect(imgMargin, imgMargin, imgWidth, imgHeight);
 
-            // 4. Draw Custom Text
+            // 4. Draw Rendered Text
             ctx.textAlign = "center";
 
             // Script Quote
-            ctx.font = "italic 22px 'Playfair Display', serif";
+            ctx.font = "italic 18px 'Playfair Display', serif";
             ctx.fillStyle = "#3B2117";
-            ctx.fillText(`"${quoteInput.value}"`, canvas.width / 2, 415);
+            ctx.fillText(`"${quoteInput.value}"`, canvas.width / 2, 375);
 
             // Names / Title
-            ctx.font = "bold 16px 'Inter', sans-serif";
+            ctx.font = "bold 14px 'Inter', sans-serif";
             ctx.fillStyle = "#A47B58";
-            ctx.fillText(titleInput.value.toUpperCase(), canvas.width / 2, 450);
+            ctx.fillText(titleInput.value.toUpperCase(), canvas.width / 2, 410);
 
-            // Date / Details
-            ctx.font = "12px 'Inter', sans-serif";
+            // Date / Tag
+            ctx.font = "11px 'Inter', sans-serif";
             ctx.fillStyle = "#6B432D";
-            ctx.fillText(dateInput.value, canvas.width / 2, 475);
+            ctx.fillText(dateInput.value, canvas.width / 2, 435);
 
             // Brand Stamp
             ctx.font = "9px 'Inter', sans-serif";
             ctx.fillStyle = "#A47B58";
-            ctx.fillText("SAURA FRAMES • CRAFTING MEMORIES", canvas.width / 2, 510);
+            ctx.fillText("SAURA FRAMES • CRAFTING MEMORIES", canvas.width / 2, 470);
         }
 
-        // Live Event Listeners for Customizer Inputs
         [titleInput, quoteInput, dateInput, borderInput].forEach(input => {
             input.addEventListener('input', renderFrame);
         });
 
-        // Form Submission to Direct Instagram / Inquiry Handler
+        // Form Submission to Mailto / Confirmation
         document.getElementById('customFrameForm').addEventListener('submit', function(e) {
             e.preventDefault();
             const name = document.getElementById('cust-name').value;
             const occasion = document.getElementById('cust-occasion').value;
-            const type = document.getElementById('cust-type').value;
+            const size = document.getElementById('cust-size').value;
             
-            alert(`Thank you ${name}! Your request for a ${occasion} (${type}) frame has been generated. Redirecting to Instagram @sauraframes to complete your order design!`);
-            window.open('https://instagram.com/sauraframes', '_blank');
+            const subject = encodeURIComponent(`Custom Frame Order Request - ${name}`);
+            const body = encodeURIComponent(`Hi Saura Frames,\n\nI would like to place an order request.\n\nName: ${name}\nOccasion: ${occasion}\nPreferred Size/Depth: ${size}\n\nThank you!`);
+            
+            alert(`Thank you ${name}! Opening your email client to send your ${size} frame inquiry to sauraframe@gmail.com...`);
+            window.location.href = `mailto:sauraframe@gmail.com?subject=${subject}&body=${body}`;
         });
     </script>
 </body>
